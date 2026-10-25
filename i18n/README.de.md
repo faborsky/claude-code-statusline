@@ -10,9 +10,9 @@ Autor: [Jindřich Fáborský](https://www.faborsky.com)
 
 ## Was es kann
 
-- Modell und Reasoning-Stufe (`·xhigh`), aktueller Ordner und Git-Branch mit `±` bei nicht committeten Änderungen.
+- Modell und Reasoning-Stufe (`·xhigh`) in einer Farbe je nach Stufe, aktueller Ordner (gekürzt auf die letzten drei Ordner) und Git-Branch mit `±` bei nicht committeten Änderungen.
 - `Context:` zehnteiliger Balken für die Auslastung des Kontextfensters, der bei 50, 70 und 90 % die Farbe wechselt.
-- `Limits:` Verbrauch des 5-Stunden-Fensters und des Wochenlimits im Pro/Max-Abo (wird mit einem Console-API-Key ausgeblendet).
+- `Limits:` Verbrauch des 5-Stunden-Fensters und des Wochenlimits im Pro/Max-Abo, jeweils mit der Zeit bis zum Reset (`↻2:14`, `↻3d 4h`). Wird mit einem Console-API-Key ausgeblendet.
 - Robust: Fehlt `jq` oder ist die Eingabe ungültig, stürzt nichts ab. Unabhängig von der Systemsprache, läuft auf macOS, Linux und Windows (Git Bash).
 
 ## Schnellstart

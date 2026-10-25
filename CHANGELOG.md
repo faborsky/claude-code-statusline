@@ -2,6 +2,15 @@
 
 Formát vychází z [Keep a Changelog](https://keepachangelog.com/), verze podle [SemVer](https://semver.org/). Ke každé verzi existuje git tag `vX.Y.Z` a [GitHub Release](https://github.com/faborsky/claude-code-statusline/releases) — dej repu **Watch → Custom → Releases** a o nových verzích se dozvíš notifikací.
 
+## [1.3.0] — 2026-10-25 — Čas do resetu limitů ↻
+
+- **Čas do resetu u obou limitů**: `Limits: 5h:38% ↻2:14 · 7d:72% ↻3d 4h`. Hned vidíš, jestli se pětihodinové okno uvolní za 20 minut, nebo až za dvě hodiny, a podle toho rozhodneš, jestli těžkou práci pustit teď.
+- **Zkrácená cesta ke složce**: `~` za domovskou složku, hlubší cesty jen poslední tři složky (`…/web/src/app`). Ve vnořeném adresáři víš, kde jsi, a řádek se nenafoukne.
+- **Barva modelu podle reasoning effortu**: čím jasnější, tím víc přemýšlení (`max` tučně → `low` šedě).
+- Složka a git se čtou z `workspace.current_dir` v payloadu, ne z pracovního adresáře procesu.
+- Číselná pole z payloadu projdou do výpočtů jen jako celá čísla (ochrana proti podvrženému vstupu).
+- Inspirace: konfigurace Claude Code [Jana Tichého](https://github.com/jantichy/claude).
+
 ## [1.2.0] — 2026-07-09 — Zjednodušení: labely Context/Limits, bez ceny a času ✂️
 
 - **Vypnuté segmenty ceny session (`$`) a délky (`🕐`)** — méně vizuálního šumu; řádek teď nese jen to, podle čeho se reálně rozhoduješ.

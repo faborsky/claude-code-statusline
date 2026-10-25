@@ -10,9 +10,9 @@ Auteur: [Jindřich Fáborský](https://www.faborsky.com)
 
 ## Ce qu'il fait
 
-- Modèle et niveau de raisonnement (`·xhigh`), dossier courant et branche git avec `±` quand il y a des modifications non commitées.
+- Modèle et niveau de raisonnement (`·xhigh`) dans une couleur qui suit le niveau, dossier courant (raccourci aux trois derniers dossiers) et branche git avec `±` quand il y a des modifications non commitées.
 - `Context:` barre à dix segments pour le remplissage de la fenêtre de contexte, qui change de couleur à 50, 70 et 90 %.
-- `Limits:` consommation de la fenêtre de 5 heures et du plafond hebdomadaire de l'abonnement Pro/Max (masqué avec une clé API Console).
+- `Limits:` consommation de la fenêtre de 5 heures et du plafond hebdomadaire de l'abonnement Pro/Max, chacun avec le temps restant avant la réinitialisation (`↻2:14`, `↻3d 4h`). Masqué avec une clé API Console.
 - Robuste : si `jq` manque ou si l'entrée est invalide, rien ne plante. Indépendant de la langue du système, fonctionne sur macOS, Linux et Windows (Git Bash).
 
 ## Démarrage rapide

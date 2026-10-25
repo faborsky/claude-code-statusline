@@ -10,9 +10,9 @@ Autor: [Jindřich Fáborský](https://www.faborsky.com)
 
 ## O que ele faz
 
-- Modelo e nível de raciocínio (`·xhigh`), pasta atual e branch do git com `±` quando há alterações sem commit.
+- Modelo e nível de raciocínio (`·xhigh`) com uma cor de acordo com o nível, pasta atual (encurtada para as três últimas pastas) e branch do git com `±` quando há alterações sem commit.
 - `Context:` barra de dez segmentos com o uso da janela de contexto, que muda de cor em 50, 70 e 90%.
-- `Limits:` consumo da janela de 5 horas e do teto semanal da assinatura Pro/Max (some quando você usa uma API key do Console).
+- `Limits:` consumo da janela de 5 horas e do teto semanal da assinatura Pro/Max, cada um com o tempo que falta para o reset (`↻2:14`, `↻3d 4h`). Some quando você usa uma API key do Console.
 - Resistente: se o `jq` faltar ou a entrada for inválida, não quebra. Não depende do idioma do sistema e roda em macOS, Linux e Windows (Git Bash).
 
 ## Início rápido

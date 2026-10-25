@@ -10,9 +10,9 @@ Autor: [Jindřich Fáborský](https://www.faborsky.com)
 
 ## Qué hace
 
-- Modelo y nivel de razonamiento (`·xhigh`), carpeta actual y rama de git con `±` si hay cambios sin commit.
+- Modelo y nivel de razonamiento (`·xhigh`) con un color según el nivel, carpeta actual (acortada a las tres últimas carpetas) y rama de git con `±` si hay cambios sin commit.
 - `Context:` barra de diez segmentos con el uso de la ventana de contexto, que cambia de color al 50, 70 y 90 %.
-- `Limits:` consumo de la ventana de 5 horas y del tope semanal de tu suscripción Pro/Max (se oculta con una API key de Console).
+- `Limits:` consumo de la ventana de 5 horas y del tope semanal de tu suscripción Pro/Max, cada uno con el tiempo que falta para el reinicio (`↻2:14`, `↻3d 4h`). Se oculta con una API key de Console.
 - Robusta: si falta `jq` o la entrada no es válida, no se rompe. No depende del idioma del sistema y funciona en macOS, Linux y Windows (Git Bash).
 
 ## Inicio rápido

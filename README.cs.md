@@ -6,10 +6,10 @@ Jednoduchá, ale informačně hutná **status line pro [Claude Code](https://cla
 
 Autor: [Jindřich Fáborský](https://www.faborsky.cz) · kurz [AI First](https://aifirst.cz)
 
-> 🆕 Poslední verze **1.2.0**: čistší layout s labely `Context:`/`Limits:`, bez segmentů ceny a času. Historie verzí: **[CHANGELOG.md](CHANGELOG.md)**. Chceš vědět o nových verzích? Dej repu **Watch → Custom → Releases**.
+> 🆕 Poslední verze **1.3.0**: čas do resetu limitů (`↻2:14`), zkrácená cesta ke složce a barva modelu podle reasoning effortu. Historie verzí: **[CHANGELOG.md](CHANGELOG.md)**. Chceš vědět o nových verzích? Dej repu **Watch → Custom → Releases**.
 
 ```
-[Opus 4.8 (1M context) ·xhigh] | 📁 youtubedb | 🌿 main± | Context: ████░░░░░░ 47% | Limits: 5h:38% · 7d:72%
+[Opus 5.5 (1M context) ·xhigh] | 📁 ~/Development/youtubedb | 🌿 main± | Context: ████░░░░░░ 47% | Limits: 5h:38% ↻2:14 · 7d:72% ↻3d 4h
 ```
 
 > Náhled v reálu:
@@ -20,11 +20,11 @@ Autor: [Jindřich Fáborský](https://www.faborsky.cz) · kurz [AI First](https:
 
 | Část | Význam |
 |---|---|
-| `[Opus 4.8 (1M context) ·xhigh]` | model + reasoning effort (`·xhigh` se skryje, když ho prostředí nehlásí, třeba při API klíči) |
-| `📁 youtubedb` | aktuální složka |
+| `[Opus 5.5 (1M context) ·xhigh]` | model + reasoning effort (`·xhigh` se skryje, když ho prostředí nehlásí, třeba při API klíči). Barva odpovídá effortu: čím jasnější, tím víc přemýšlení (`max` tučně → `low` šedě) |
+| `📁 ~/Development/youtubedb` | aktuální složka; `~` za domovskou složku, hlubší cesty zkrácené na poslední tři složky (`…/web/src/app`) |
 | `🌿 main±` | git větev; `±` značí necommitnuté změny (dirty working tree) |
 | `Context: ████░░░░░░ 47%` | **zaplnění kontextového okna**: desetidílný bar, který mění barvu podle naplnění |
-| `Limits: 5h:38% · 7d:72%` | **čerpání limitů předplatného**: pětihodinové okno a týdenní strop (`rate_limits` z payloadu) |
+| `Limits: 5h:38% ↻2:14 · 7d:72% ↻3d 4h` | **čerpání limitů předplatného**: pětihodinové okno a týdenní strop (`rate_limits` z payloadu), u každého **čas do resetu** (`↻2:14` = 2 h 14 min, `↻3d 4h` = 3 dny 4 hodiny) |
 
 Barvy zaplnění kontextu i limitů:
 
@@ -84,6 +84,8 @@ Celé je to jeden krátký skript. Co kde změnit:
 - **Layout / pořadí polí**: finální `printf` na konci souboru.
 - **Délka baru**: desetidílný bar v sekci *„10-segment progress bar"*.
 - **Labely a emoji**: text `Context:` / `Limits:` a `📁 🌿` v `printf` (standardní emoji, nepotřebuješ Nerd Font).
+- **Barvy modelu podle effortu**: blok `case "$EFFORT"`.
+- **Hloubka cesty**: řádek s `awk` v sekci *„Folder“* (výchozí: poslední tři složky).
 
 ## Jak se počítá kontext
 
@@ -94,6 +96,8 @@ Skript bere primárně `context_window.used_percentage` z payloadu Claude Code (
 Vychází ze statusline ukázané v tutoriálu **Leonarda Grigoria** *„My actual Claude Code workflow"* ([YouTube](https://www.youtube.com/watch?v=Hhiwq1aHK7o), kanál [Build & Ship with AI](https://www.youtube.com/@leonardogrig)).
 
 Tahle verze je **podstatně upravená**: jeden `jq` průchod místo pěti, primárně přesné `used_percentage` s fallbackem, vlastní prahy barev a desetidílný bar, labely Context:/Limits: a ošetření chyb. Díky Leonardovi za původní nápad. 🙏
+
+Odpočet do resetu limitů, zkrácená cesta a barvy podle effortu ve verzi 1.3.0 vznikly podle konfigurace Claude Code **Jana Tichého** ([jantichy/claude](https://github.com/jantichy/claude)).
 
 ## Licence
 

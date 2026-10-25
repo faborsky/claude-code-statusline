@@ -6,10 +6,10 @@ A simple but information-dense **status line for [Claude Code](https://claude.co
 
 Author: [Jindřich Fáborský](https://www.faborsky.com)
 
-> 🆕 Latest version **1.2.0**: cleaner layout with `Context:`/`Limits:` labels, no cost or duration segments. Release history: **[CHANGELOG.md](CHANGELOG.md)**. Want to hear about new versions? Set the repo to **Watch → Custom → Releases**.
+> 🆕 Latest version **1.3.0**: time until each limit resets (`↻2:14`), a shortened folder path and the model colored by reasoning effort. Release history: **[CHANGELOG.md](CHANGELOG.md)**. Want to hear about new versions? Set the repo to **Watch → Custom → Releases**.
 
 ```
-[Opus 4.8 (1M context) ·xhigh] | 📁 youtubedb | 🌿 main± | Context: ████░░░░░░ 47% | Limits: 5h:38% · 7d:72%
+[Opus 5.5 (1M context) ·xhigh] | 📁 ~/Development/youtubedb | 🌿 main± | Context: ████░░░░░░ 47% | Limits: 5h:38% ↻2:14 · 7d:72% ↻3d 4h
 ```
 
 > What it looks like:
@@ -20,11 +20,11 @@ Author: [Jindřich Fáborský](https://www.faborsky.com)
 
 | Part | Meaning |
 |---|---|
-| `[Opus 4.8 (1M context) ·xhigh]` | model + reasoning effort (`·xhigh` is hidden when the environment doesn't report it, e.g. with an API key) |
-| `📁 youtubedb` | current folder |
+| `[Opus 5.5 (1M context) ·xhigh]` | model + reasoning effort (`·xhigh` is hidden when the environment doesn't report it, e.g. with an API key). The color follows the effort: the brighter, the more effort (`max` bold → `low` grey) |
+| `📁 ~/Development/youtubedb` | current folder; `~` for your home, deeper paths shortened to the last three folders (`…/web/src/app`) |
 | `🌿 main±` | git branch; `±` marks uncommitted changes (dirty working tree) |
 | `Context: ████░░░░░░ 47%` | **context window usage**: a ten-segment bar that changes color as it fills |
-| `Limits: 5h:38% · 7d:72%` | **subscription limit usage**: the five-hour window and the weekly cap (`rate_limits` from the payload) |
+| `Limits: 5h:38% ↻2:14 · 7d:72% ↻3d 4h` | **subscription limit usage**: the five-hour window and the weekly cap (`rate_limits` from the payload), each with the **time until it resets** (`↻2:14` = 2 h 14 min, `↻3d 4h` = 3 days 4 hours) |
 
 Colors for context and limit usage:
 
@@ -84,6 +84,8 @@ It's one short script. Where to change what:
 - **Layout / field order**: the final `printf` at the end of the file.
 - **Bar length**: the ten-segment bar in the *"10-segment progress bar"* section.
 - **Labels and emoji**: the `Context:` / `Limits:` text and `📁 🌿` in the `printf` (standard emoji, no Nerd Font needed).
+- **Model colors by effort**: the `case "$EFFORT"` block.
+- **Path depth**: the `awk` line in the *"Folder"* section (default: last three folders).
 
 ## How context is calculated
 
@@ -94,6 +96,8 @@ The script primarily uses `context_window.used_percentage` from the Claude Code 
 Based on the statusline shown in **Leonardo Grigorio**'s tutorial *"My actual Claude Code workflow"* ([YouTube](https://www.youtube.com/watch?v=Hhiwq1aHK7o), channel [Build & Ship with AI](https://www.youtube.com/@leonardogrig)).
 
 This version is **substantially modified**: one `jq` pass instead of five, the accurate `used_percentage` first with a fallback, custom color thresholds and a ten-segment bar, Context:/Limits: labels and error handling. Thanks to Leonardo for the original idea. 🙏
+
+The reset countdown, shortened path and effort colors in 1.3.0 were inspired by **Jan Tichý**'s Claude Code configuration ([jantichy/claude](https://github.com/jantichy/claude)).
 
 ## License
 

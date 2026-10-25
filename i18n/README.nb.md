@@ -10,9 +10,9 @@ Forfatter: [Jindřich Fáborský](https://www.faborsky.com)
 
 ## Hva det gjør
 
-- Modell og resonneringsnivå (`·xhigh`), gjeldende mappe og git-gren med `±` når det finnes endringer som ikke er committet.
+- Modell og resonneringsnivå (`·xhigh`) i en farge som følger nivået, gjeldende mappe (forkortet til de tre siste mappene) og git-gren med `±` når det finnes endringer som ikke er committet.
 - `Context:` en stolpe i ti trinn for kontekstvinduet, som skifter farge ved 50, 70 og 90 %.
-- `Limits:` forbruk av 5-timersvinduet og ukegrensen i Pro/Max-abonnementet (skjules med en API-nøkkel fra Console).
+- `Limits:` forbruk av 5-timersvinduet og ukegrensen i Pro/Max-abonnementet, hver med tiden til nullstilling (`↻2:14`, `↻3d 4h`). Skjules med en API-nøkkel fra Console.
 - Robust: mangler `jq` eller er inndata ugyldige, krasjer den ikke. Uavhengig av systemspråk, fungerer på macOS, Linux og Windows (Git Bash).
 
 ## Hurtigstart

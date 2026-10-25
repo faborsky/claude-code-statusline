@@ -10,9 +10,9 @@ Författare: [Jindřich Fáborský](https://www.faborsky.com)
 
 ## Vad det gör
 
-- Modell och resonemangsnivå (`·xhigh`), aktuell mapp och git-gren med `±` när det finns ändringar som inte är committade.
+- Modell och resonemangsnivå (`·xhigh`) i en färg som följer nivån, aktuell mapp (förkortad till de tre sista mapparna) och git-gren med `±` när det finns ändringar som inte är committade.
 - `Context:` en stapel i tio steg för kontextfönstret, som byter färg vid 50, 70 och 90 %.
-- `Limits:` förbrukning av 5-timmarsfönstret och veckotaket i Pro/Max-abonnemanget (döljs med en API-nyckel från Console).
+- `Limits:` förbrukning av 5-timmarsfönstret och veckotaket i Pro/Max-abonnemanget, var och en med tiden kvar till återställning (`↻2:14`, `↻3d 4h`). Döljs med en API-nyckel från Console.
 - Tålig: saknas `jq` eller är indata ogiltiga kraschar den inte. Oberoende av systemspråk, fungerar på macOS, Linux och Windows (Git Bash).
 
 ## Snabbstart
