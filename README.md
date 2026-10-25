@@ -1,54 +1,58 @@
 # Claude Code statusline
 
-Jednoduchá, ale informačně hutná **status line pro [Claude Code](https://claude.com/claude-code)** — jeden bash skript, žádné závislosti navíc kromě `jq`. Ukazuje model, aktuální složku, git větev, zaplnění kontextu a čerpání limitů předplatného v jednom řádku.
+**🇬🇧 English** · [🇨🇿 Čeština](README.cs.md) · [🇪🇸 Español](i18n/README.es.md) · [🇧🇷 Português](i18n/README.pt-BR.md) · [🇩🇪 Deutsch](i18n/README.de.md) · [🇫🇷 Français](i18n/README.fr.md) · [🇨🇳 简体中文](i18n/README.zh-CN.md) · [🇯🇵 日本語](i18n/README.ja.md) · [🇸🇪 Svenska](i18n/README.sv.md) · [🇳🇴 Norsk](i18n/README.nb.md) · [🇩🇰 Dansk](i18n/README.da.md)
 
-> 🆕 Poslední verze **1.2.0** — čistší layout s labely `Context:`/`Limits:`, bez segmentů ceny a času. Historie verzí: **[CHANGELOG.md](CHANGELOG.md)**. Chceš vědět o nových verzích? Dej repu **Watch → Custom → Releases**.
+A simple but information-dense **status line for [Claude Code](https://claude.com/claude-code)**: one bash script, no extra dependencies besides `jq`. It shows the model, the current folder, the git branch, context usage and subscription limit usage on a single line. For anyone who works in Claude Code every day and wants to see how much context and limit they have left before they hit the wall.
+
+Author: [Jindřich Fáborský](https://www.faborsky.com)
+
+> 🆕 Latest version **1.2.0**: cleaner layout with `Context:`/`Limits:` labels, no cost or duration segments. Release history: **[CHANGELOG.md](CHANGELOG.md)**. Want to hear about new versions? Set the repo to **Watch → Custom → Releases**.
 
 ```
 [Opus 4.8 (1M context) ·xhigh] | 📁 youtubedb | 🌿 main± | Context: ████░░░░░░ 47% | Limits: 5h:38% · 7d:72%
 ```
 
-> Náhled v reálu:
+> What it looks like:
 >
-> ![Náhled statusline](assets/screenshot.png)
+> ![Statusline preview](assets/screenshot.png)
 
-## Co to ukazuje
+## What it shows
 
-| Část | Význam |
+| Part | Meaning |
 |---|---|
-| `[Opus 4.8 (1M context) ·xhigh]` | model + reasoning effort (`·xhigh` se skryje, když ho prostředí nehlásí — třeba při API klíči) |
-| `📁 youtubedb` | aktuální složka |
-| `🌿 main±` | git větev; `±` značí necommitnuté změny (dirty working tree) |
-| `Context: ████░░░░░░ 47%` | **zaplnění kontextového okna** — desetidílný bar, který mění barvu podle naplnění |
-| `Limits: 5h:38% · 7d:72%` | **čerpání limitů předplatného** — pětihodinové okno a týdenní strop (`rate_limits` z payloadu) |
+| `[Opus 4.8 (1M context) ·xhigh]` | model + reasoning effort (`·xhigh` is hidden when the environment doesn't report it, e.g. with an API key) |
+| `📁 youtubedb` | current folder |
+| `🌿 main±` | git branch; `±` marks uncommitted changes (dirty working tree) |
+| `Context: ████░░░░░░ 47%` | **context window usage**: a ten-segment bar that changes color as it fills |
+| `Limits: 5h:38% · 7d:72%` | **subscription limit usage**: the five-hour window and the weekly cap (`rate_limits` from the payload) |
 
-Barvy zaplnění kontextu i limitů:
+Colors for context and limit usage:
 
-- 🟢 zelená < 50 %
-- 🟡 žlutá ≥ 50 %
-- 🟠 oranžová ≥ 70 %
-- 🔴 červená ≥ 90 %
+- 🟢 green < 50%
+- 🟡 yellow ≥ 50%
+- 🟠 orange ≥ 70%
+- 🔴 red ≥ 90%
 
-Segment limitů se zobrazuje jen na předplatném Pro/Max a naskočí až po první odpovědi v session. Na Console API klíči pole `rate_limits` nechodí, takže se segment celý schová (nic nerozbije).
+The limits segment only appears on a Pro/Max subscription, and only after the first response in a session. With a Console API key the `rate_limits` field isn't sent, so the whole segment is hidden and nothing breaks.
 
-## Požadavky
+## Requirements
 
-- **bash** — na Windows přes **Git Bash** (viz [Instalace → Windows](#windows))
-- **[`jq`](https://jqlang.github.io/jq/)** — parsování JSON, který Claude Code posílá na stdin (`brew install jq`)
-- **git** — volitelně; bez gitu nebo mimo repozitář se zobrazí `no-git`
+- **bash**: on Windows via **Git Bash** (see [Installation → Windows](#windows))
+- **[`jq`](https://jqlang.github.io/jq/)**: parses the JSON that Claude Code sends on stdin (`brew install jq`)
+- **git**: optional; without git or outside a repository it shows `no-git`
 
-> Skript je defenzivní: když `jq` chybí nebo přijde nevalidní vstup, nespadne — jen zobrazí prázdné/nulové hodnoty. Počítá jen s celými čísly a čte git přes plumbing/porcelain, takže **nezávisí na jazyku systému** (funguje i na neanglické locale).
+> The script is defensive: if `jq` is missing or the input is invalid, it doesn't crash, it just shows empty/zero values. It only does integer math and reads git through plumbing/porcelain, so **it doesn't depend on the system language** (it works on non-English locales too).
 
-## Instalace
+## Installation
 
-1. Stáhni `statusline.sh` (klidně do `~/.claude/statusline.sh`) a nastav mu práva ke spuštění:
+1. Download `statusline.sh` (for example to `~/.claude/statusline.sh`) and make it executable:
 
    ```bash
    curl -o ~/.claude/statusline.sh https://raw.githubusercontent.com/faborsky/claude-code-statusline/main/statusline.sh
    chmod +x ~/.claude/statusline.sh
    ```
 
-2. Zapni ho v Claude Code přes `~/.claude/settings.json` (globálně) nebo `.claude/settings.json` (per projekt):
+2. Enable it in Claude Code via `~/.claude/settings.json` (global) or `.claude/settings.json` (per project):
 
    ```json
    {
@@ -59,38 +63,42 @@ Segment limitů se zobrazuje jen na předplatném Pro/Max a naskočí až po prv
    }
    ```
 
-   > `~` (i `$HOME`) se expanduje správně na macOS, Linuxu **i Windows**.
+   > `~` (and `$HOME`) expand correctly on macOS, Linux **and Windows**.
 
-3. Otevři novou session — status line se objeví dole.
+3. Open a new session and the status line appears at the bottom.
 
 ### Windows
 
-statusLine command se na Windows spouští v **Git Bash** (a jako fallback PowerShell). Bash skript funguje beze změny, když máš nainstalovaný [Git for Windows](https://git-scm.com/download/win) (Git Bash) — což při práci s gitem skoro jistě máš:
+On Windows the `statusLine` command runs in **Git Bash**, with PowerShell as a fallback. The bash script works unchanged as long as you have [Git for Windows](https://git-scm.com/download/win) with Git Bash installed, which you almost certainly do if you use git:
 
-- V cestách používej **lomítka dopředu** (`~/.claude/statusline.sh` nebo `C:/Users/<ty>/.claude/statusline.sh`), ne zpětná.
-- ANSI barvy i emoji fungují (Git Bash / Windows Terminal).
+- Use **forward slashes** in paths (`~/.claude/statusline.sh` or `C:/Users/<you>/.claude/statusline.sh`), not backslashes.
+- ANSI colors and emoji work (Git Bash / Windows Terminal).
 
-Bez Git Bashe (čistě PowerShell) by skript potřeboval PowerShell port — ten tu zatím není.
+Without Git Bash (PowerShell only) the script would need a PowerShell port. There isn't one yet.
 
-## Přizpůsobení
+## Customization
 
-Celé je to jeden krátký skript, takže úpravy jsou triviální:
+It's one short script. Where to change what:
 
-- **Prahy barev kontextu a limitů** — hodnoty `50 / 70 / 90` ve funkci `pct_color`.
-- **Layout / pořadí polí** — finální `printf` na konci souboru.
-- **Délka baru** — desetidílný bar v sekci *„10-segment progress bar"*.
-- **Labely a emoji** — text `Context:` / `Limits:` a `📁 🌿` v `printf` (standardní emoji, nepotřebuješ Nerd Font).
+- **Color thresholds for context and limits**: the `50 / 70 / 90` values in the `pct_color` function.
+- **Layout / field order**: the final `printf` at the end of the file.
+- **Bar length**: the ten-segment bar in the *"10-segment progress bar"* section.
+- **Labels and emoji**: the `Context:` / `Limits:` text and `📁 🌿` in the `printf` (standard emoji, no Nerd Font needed).
 
-## Jak se počítá kontext
+## How context is calculated
 
-Skript bere primárně `context_window.used_percentage` z payloadu Claude Code (přesné — započítá i cache). Když pole chybí, spadne na ruční výpočet `total_input_tokens / context_window_size`. Celý JSON se parsuje **jedním** průchodem `jq`.
+The script primarily uses `context_window.used_percentage` from the Claude Code payload (accurate, includes cache). If the field is missing, it falls back to computing `total_input_tokens / context_window_size`. The whole JSON is parsed in **a single** `jq` pass.
 
-## Atribuce / Credit
+## Credit
 
-Vychází ze statusline ukázané v tutoriálu **Leonarda Grigoria** — *„My actual Claude Code workflow"* ([YouTube](https://www.youtube.com/watch?v=Hhiwq1aHK7o), kanál [Build & Ship with AI](https://www.youtube.com/@leonardogrig)).
+Based on the statusline shown in **Leonardo Grigorio**'s tutorial *"My actual Claude Code workflow"* ([YouTube](https://www.youtube.com/watch?v=Hhiwq1aHK7o), channel [Build & Ship with AI](https://www.youtube.com/@leonardogrig)).
 
-Tahle verze je **podstatně upravená**: jeden `jq` průchod místo pěti, primárně přesné `used_percentage` s fallbackem, vlastní prahy barev a desetidílný bar, labely Context:/Limits: a ošetření chyb. Díky Leonardovi za původní nápad. 🙏
+This version is **substantially modified**: one `jq` pass instead of five, the accurate `used_percentage` first with a fallback, custom color thresholds and a ten-segment bar, Context:/Limits: labels and error handling. Thanks to Leonardo for the original idea. 🙏
 
-## Licence
+## License
 
-[MIT](LICENSE) © 2026 Jindřich Fáborský — vztahuje se na úpravy v tomto repozitáři.
+[MIT](LICENSE) © 2026 Jindřich Fáborský, covering the modifications in this repository.
+
+## Author
+
+[Jindřich Fáborský](https://www.faborsky.com), marketer and educator from Prague. I teach marketers to build their own tools with AI.
