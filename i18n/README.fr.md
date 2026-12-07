@@ -12,7 +12,6 @@ Auteur: [Jindřich Fáborský](https://www.faborsky.com)
 
 - Modèle et niveau de raisonnement (`·xhigh`) dans une couleur qui suit le niveau, dossier courant (raccourci aux trois derniers dossiers) et branche git avec `±` quand il y a des modifications non commitées.
 - `Context:` barre à dix segments pour le remplissage de la fenêtre de contexte, qui change de couleur à 50, 70 et 90 %.
-- `Cache:` minutes restantes avant l'expiration du cache de prompt de la conversation (une heure après la dernière réponse sur un abonnement). Ensuite, le message suivant retraite tout le contexte et consomme bien plus de tes limites. Nécessite Claude Code 2.1.251+.
 - `Limits:` consommation de la fenêtre de 5 heures et du plafond hebdomadaire de l'abonnement Pro/Max, chacun avec le temps restant avant la réinitialisation (`↻2:14`, `↻3d 4h`). Masqué avec une clé API Console.
 - Robuste : si `jq` manque ou si l'entrée est invalide, rien ne plante. Indépendant de la langue du système, fonctionne sur macOS, Linux et Windows (Git Bash).
 
@@ -29,8 +28,7 @@ chmod +x ~/.claude/statusline.sh
 {
   "statusLine": {
     "type": "command",
-    "command": "~/.claude/statusline.sh",
-    "refreshInterval": 60
+    "command": "~/.claude/statusline.sh"
   }
 }
 ```

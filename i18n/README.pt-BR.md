@@ -12,7 +12,6 @@ Autor: [Jindřich Fáborský](https://www.faborsky.com)
 
 - Modelo e nível de raciocínio (`·xhigh`) com uma cor de acordo com o nível, pasta atual (encurtada para as três últimas pastas) e branch do git com `±` quando há alterações sem commit.
 - `Context:` barra de dez segmentos com o uso da janela de contexto, que muda de cor em 50, 70 e 90%.
-- `Cache:` minutos até o cache de prompt da conversa expirar (uma hora após a última resposta numa assinatura). Depois disso, a próxima mensagem reprocessa todo o contexto e consome bem mais dos seus limites. Requer Claude Code 2.1.251+.
 - `Limits:` consumo da janela de 5 horas e do teto semanal da assinatura Pro/Max, cada um com o tempo que falta para o reset (`↻2:14`, `↻3d 4h`). Some quando você usa uma API key do Console.
 - Resistente: se o `jq` faltar ou a entrada for inválida, não quebra. Não depende do idioma do sistema e roda em macOS, Linux e Windows (Git Bash).
 
@@ -29,8 +28,7 @@ chmod +x ~/.claude/statusline.sh
 {
   "statusLine": {
     "type": "command",
-    "command": "~/.claude/statusline.sh",
-    "refreshInterval": 60
+    "command": "~/.claude/statusline.sh"
   }
 }
 ```

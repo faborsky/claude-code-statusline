@@ -12,7 +12,6 @@ Forfatter: [Jindřich Fáborský](https://www.faborsky.com)
 
 - Model og ræsonneringsniveau (`·xhigh`) i en farve, der følger niveauet, aktuel mappe (forkortet til de sidste tre mapper) og git-gren med `±`, når der er ændringer, som ikke er committet.
 - `Context:` en bjælke i ti trin for kontekstvinduet, som skifter farve ved 50, 70 og 90 %.
-- `Cache:` minutter til konversationens prompt-cache udløber (en time efter seneste svar på et abonnement). Når den er udløbet, behandler næste besked hele konteksten forfra og tager langt mere af dine grænser. Kræver Claude Code 2.1.251+.
 - `Limits:` forbrug af 5-timersvinduet og ugegrænsen i Pro/Max-abonnementet, hver med tiden til nulstilling (`↻2:14`, `↻3d 4h`). Skjules med en API-nøgle fra Console.
 - Robust: mangler `jq`, eller er input ugyldigt, går den ikke ned. Uafhængig af systemsprog, virker på macOS, Linux og Windows (Git Bash).
 
@@ -29,8 +28,7 @@ chmod +x ~/.claude/statusline.sh
 {
   "statusLine": {
     "type": "command",
-    "command": "~/.claude/statusline.sh",
-    "refreshInterval": 60
+    "command": "~/.claude/statusline.sh"
   }
 }
 ```
