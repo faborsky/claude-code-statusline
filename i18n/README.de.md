@@ -12,6 +12,7 @@ Autor: [Jindřich Fáborský](https://www.faborsky.com)
 
 - Modell und Reasoning-Stufe (`·xhigh`) in einer Farbe je nach Stufe, aktueller Ordner (gekürzt auf die letzten drei Ordner) und Git-Branch mit `±` bei nicht committeten Änderungen.
 - `Context:` zehnteiliger Balken für die Auslastung des Kontextfensters, der bei 50, 70 und 90 % die Farbe wechselt.
+- `Cache:` Minuten, bis der Prompt-Cache der Unterhaltung abläuft (im Abo eine Stunde nach der letzten Antwort). Danach verarbeitet die nächste Nachricht den gesamten Kontext neu und zieht deutlich mehr vom Limit ab. Benötigt Claude Code 2.1.251+.
 - `Limits:` Verbrauch des 5-Stunden-Fensters und des Wochenlimits im Pro/Max-Abo, jeweils mit der Zeit bis zum Reset (`↻2:14`, `↻3d 4h`). Wird mit einem Console-API-Key ausgeblendet.
 - Robust: Fehlt `jq` oder ist die Eingabe ungültig, stürzt nichts ab. Unabhängig von der Systemsprache, läuft auf macOS, Linux und Windows (Git Bash).
 
@@ -28,7 +29,8 @@ chmod +x ~/.claude/statusline.sh
 {
   "statusLine": {
     "type": "command",
-    "command": "~/.claude/statusline.sh"
+    "command": "~/.claude/statusline.sh",
+    "refreshInterval": 60
   }
 }
 ```

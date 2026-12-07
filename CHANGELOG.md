@@ -2,6 +2,14 @@
 
 Formát vychází z [Keep a Changelog](https://keepachangelog.com/), verze podle [SemVer](https://semver.org/). Ke každé verzi existuje git tag `vX.Y.Z` a [GitHub Release](https://github.com/faborsky/claude-code-statusline/releases) — dej repu **Watch → Custom → Releases** a o nových verzích se dozvíš notifikací.
 
+## [1.4.0] — 2026-12-07 — Odpočet mezipaměti ⏱
+
+- **Nový segment `Cache: 42m`**: kolik minut zbývá, než vyprší mezipaměť konverzace. Na předplatném drží hodinu od poslední odpovědi, každá další zpráva ji obnoví. Po vypršení zpracuje další zpráva celý kontext znovu a výrazně víc ukrojí z limitu, takže víš, jestli se ještě vyplatí na rozdělanou session navázat, nebo ji raději zkompaktovat či začít novou.
+- Barvy: zelená → žlutá od 10 min → oranžová od 5 min → červená `<1m` / `expired`. Posledních 10 minut a po vypršení se šedě přidá, kolik tokenů se bude zpracovávat znovu (`Cache: 3m ·412k`).
+- Čte pole `prompt_cache` z payloadu (Claude Code 2.1.251+). Na starší verzi a před první odpovědí v session se segment sám skryje.
+- Instalace doporučuje `"refreshInterval": 60`, aby odpočet ubíhal i ve chvíli, kdy v session nic neběží.
+- Inspirace: statusline [Davida Grudla](https://www.linkedin.com/posts/grudl_kdo-pracuje-s-claude-code-bez-vlastn%C3%ADho-stavov%C3%A9ho-activity-7525504546912071680-Ois4).
+
 ## [1.3.0] — 2026-10-25 — Čas do resetu limitů ↻
 
 - **Čas do resetu u obou limitů**: `Limits: 5h:38% ↻2:14 · 7d:72% ↻3d 4h`. Hned vidíš, jestli se pětihodinové okno uvolní za 20 minut, nebo až za dvě hodiny, a podle toho rozhodneš, jestli těžkou práci pustit teď.

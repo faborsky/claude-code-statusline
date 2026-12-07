@@ -1,5 +1,6 @@
 #!/bin/bash
-# Claude Code status line — model, folder, git branch, context bar, rate limits + time to reset.
+# Claude Code status line — model, folder, git branch, context bar, prompt cache countdown,
+# rate limits + time to reset.
 #
 # Adapted from the statusline shown in Leonardo Grigorio's tutorial
 #   "My actual Claude Code workflow" — https://www.youtube.com/watch?v=Hhiwq1aHK7o
@@ -13,6 +14,7 @@
 #     when the fields are absent (Console API keys, or before the first API response)
 #   - 1.3.0: shortened path, model colored by reasoning effort, time until each limit
 #     resets (ideas from Jan Tichý's config: https://github.com/jantichy/claude)
+#   - 1.4.0: prompt cache countdown from .prompt_cache (idea from David Grudl)
 #
 # Install: point .claude/settings.json -> statusLine at this file, then chmod +x.
 # Requires: jq, git (git is optional — falls back to "no-git").
@@ -21,12 +23,12 @@
 
 input=$(cat)
 
-# One jq pass: model, effort, context %, folder, rate limits + reset times.
+# One jq pass: model, effort, context %, folder, rate limits + reset times, prompt cache.
 # Delimiter = unit separator (\u001f), not whitespace, so an empty field
 # (e.g. missing effort) does not collapse into its neighbour.
-# Rate limits use -1 as a "missing" sentinel (fields absent on API keys
-# and until the first API response arrives).
-IFS=$'\x1f' read -r MODEL EFFORT PERCENT CWD RL5 RL5_RESET RL7 RL7_RESET <<EOF
+# Rate limits and prompt cache use -1 as a "missing" sentinel (fields absent
+# until the first API response arrives; rate limits also on API keys).
+IFS=$'\x1f' read -r MODEL EFFORT PERCENT CWD RL5 RL5_RESET RL7 RL7_RESET PC_EXP PC_COLD <<EOF
 $(printf '%s' "$input" | jq -r '
   [ (.model.display_name // "?"),
     (.effort.level // ""),
@@ -38,7 +40,9 @@ $(printf '%s' "$input" | jq -r '
     ((.rate_limits.five_hour.used_percentage // -1) | floor),
     ((.rate_limits.five_hour.resets_at // -1) | floor),
     ((.rate_limits.seven_day.used_percentage // -1) | floor),
-    ((.rate_limits.seven_day.resets_at // -1) | floor)
+    ((.rate_limits.seven_day.resets_at // -1) | floor),
+    ((.prompt_cache.expires_at // -1) | floor),
+    ((.prompt_cache.recache_tokens_if_cold // -1) | floor)
   ] | map(tostring) | join("\u001f")' 2>/dev/null)
 EOF
 
@@ -48,6 +52,7 @@ num() { case "$1" in -1) echo -1 ;; ''|*[!0-9]*) echo "$2" ;; *) echo "$1" ;; es
 PERCENT=$(num "$PERCENT" 0)
 RL5=$(num "$RL5" -1);             RL7=$(num "$RL7" -1)
 RL5_RESET=$(num "$RL5_RESET" -1); RL7_RESET=$(num "$RL7_RESET" -1)
+PC_EXP=$(num "$PC_EXP" -1);       PC_COLD=$(num "$PC_COLD" -1)
 [ -z "$MODEL" ] && MODEL="?"
 [ -z "$CWD" ]   && CWD=$(pwd)
 
@@ -116,9 +121,33 @@ if [ "$RL7" -ge 0 ]; then
   RL="${RL}$(pct_color "$RL7")7d:${RL7}%${C_RESET}${C_LABEL}$(until_reset "$RL7_RESET")${C_RESET}"
 fi
 
-# Assemble: [model ·effort] | 📁 folder | 🌿 branch | Context: <bar> % | Limits: 5h/7d + reset
+# Prompt cache countdown (prompt_cache in the payload, Claude Code 2.1.251+): minutes
+# until the cached conversation expires. Once it does, the next message re-processes
+# the whole context at full price; in the last 10 minutes and after expiry the segment
+# also shows how many tokens that is. Hides itself when the field is absent.
+kilo() {
+  if   [ "$1" -ge 1000000 ]; then printf '%d.%dM' $(($1 / 1000000)) $((($1 % 1000000) / 100000))
+  elif [ "$1" -ge 1000 ];    then printf '%dk' $(($1 / 1000))
+  else                            printf '%d' "$1"; fi
+}
+CACHE=""
+if [ "$PC_EXP" -gt 0 ]; then
+  C_LEFT=$(( PC_EXP - $(date +%s) ))
+  if   [ "$C_LEFT" -le 0 ];   then CACHE="${C_RED}expired"
+  elif [ "$C_LEFT" -lt 60 ];  then CACHE="${C_RED}<1m"
+  elif [ "$C_LEFT" -le 300 ]; then CACHE="${C_ORANGE}$((C_LEFT / 60))m"
+  elif [ "$C_LEFT" -le 600 ]; then CACHE="${C_YELLOW}$((C_LEFT / 60))m"
+  else                             CACHE="${C_GREEN}$((C_LEFT / 60))m"; fi
+  CACHE="${CACHE}${C_RESET}"
+  if [ "$C_LEFT" -le 600 ] && [ "$PC_COLD" -gt 0 ]; then
+    CACHE="${CACHE}${C_LABEL} ·$(kilo "$PC_COLD")${C_RESET}"
+  fi
+fi
+
+# Assemble: [model ·effort] | 📁 folder | 🌿 branch | Context: <bar> % | Cache: left | Limits: 5h/7d + reset
 printf "%s[%s]%s | 📁 %s | 🌿 %s | %sContext:%s %s%s%s %s%d%%%s" \
   "$C_MODEL" "$MODEL_LABEL" "$C_RESET" "$DIR" "$GIT" \
   "$C_LABEL" "$C_RESET" "$PC" "$BAR" "$C_RESET" "$PC" "$PERCENT" "$C_RESET"
+[ -n "$CACHE" ] && printf " | %sCache:%s %s" "$C_LABEL" "$C_RESET" "$CACHE"
 [ -n "$RL" ] && printf " | %sLimits:%s %s" "$C_LABEL" "$C_RESET" "$RL"
 exit 0

@@ -12,6 +12,7 @@
 
 - 模型和推理强度（`·xhigh`，颜色随强度变化）、当前文件夹（缩短为最后三级）、git 分支，有未提交的改动时显示 `±`。
 - `Context:` 十格进度条显示上下文窗口占用，在 50%、70%、90% 时变色。
+- `Cache:` 距离会话提示缓存过期的剩余分钟数（订阅下为最后一次回复后 1 小时）。过期后，下一条消息会重新处理整个上下文，消耗多得多的额度。需要 Claude Code 2.1.251 及以上。
 - `Limits:` Pro/Max 订阅的 5 小时窗口和每周上限的消耗，以及各自距离重置的剩余时间（`↻2:14`、`↻3d 4h`）。使用 Console API key 时自动隐藏。
 - 容错：缺少 `jq` 或输入无效时不会崩溃。不依赖系统语言，支持 macOS、Linux 和 Windows（Git Bash）。
 
@@ -28,7 +29,8 @@ chmod +x ~/.claude/statusline.sh
 {
   "statusLine": {
     "type": "command",
-    "command": "~/.claude/statusline.sh"
+    "command": "~/.claude/statusline.sh",
+    "refreshInterval": 60
   }
 }
 ```
