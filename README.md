@@ -105,4 +105,4 @@ The reset countdown, shortened path and effort colors in 1.3.0 were inspired by 
 
 ## Author
 
-[Jindřich Fáborský](https://www.faborsky.com), marketer and educator from Prague. I teach marketers to build their own tools with AI.
+[Jindřich Fáborský](https://www.faborsky.com), marketer and educator from Brno, Czech Republic. I teach marketers to build their own tools with AI.
